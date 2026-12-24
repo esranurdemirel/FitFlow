@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
+import 'services/api_service.dart';
+
 const navy = Color(0xFF071426);
 const navyCard = Color(0xFF10243D);
 const navyLight = Color(0xFF183553);
@@ -374,13 +376,44 @@ class _HomePageState extends State<HomePage> {
       ),
     );
 
-    if (result != null) {
-      await AppDatabase.instance.saveWorkout(result);
+    if (result == null) return;
 
-      await load();
+    // 1. Önce yerel SQLite veritabanına kaydet.
+    await AppDatabase.instance.saveWorkout(result);
 
-      widget.onChanged();
+    await load();
+    widget.onChanged();
+
+    // 2. Ardından backend'e gönder.
+    bool synced = false;
+
+    try {
+      synced = await ApiService.createWorkout({
+        'name': result.name,
+        'rounds': result.rounds,
+        'exercises': result.exercises.map((exercise) {
+          return {
+            'name': exercise.name,
+            'work_seconds': exercise.duration,
+            'rest_seconds': exercise.rest,
+          };
+        }).toList(),
+      });
+    } catch (e) {
+      debugPrint('Backend sync failed: $e');
     }
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          synced
+              ? 'Workout saved and synced with server!'
+              : 'Workout saved locally. Server sync unavailable.',
+        ),
+      ),
+    );
   }
 
   Future<void> remove(Workout workout) async {
