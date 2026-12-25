@@ -1,110 +1,55 @@
 <div align="center">
 
-# 💪 FitFlow
+# FitFlow
 
-### Workout Planner & Interval Timer
+### Offline-First Workout Planner & Interval Timer
 
-**Plan your workouts. Track your progress. Stay consistent.**
+A Flutter-based workout application with a separately deployed FastAPI backend, automated testing, containerization, monitoring, and centralized logging.
 
-A dark-themed, offline-first Flutter workout application with a separately deployable FastAPI backend and a complete deployment and monitoring pipeline.
-
-<br/>
-
-![Flutter](https://img.shields.io/badge/Flutter-3.41.7-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.11-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-
-![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-Monitoring-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-Observability-F46800?style=for-the-badge&logo=grafana&logoColor=white)
-
-<br/>
-
-[Features](#-features) •
-[Architecture](#-system-architecture) •
-[Technologies](#-technology-stack) •
-[Installation](#-getting-started) •
-[API](#-backend-api) •
-[Monitoring](#-monitoring--observability)
+[![Flutter](https://img.shields.io/badge/Flutter-Mobile-blue?logo=flutter)](https://flutter.dev/)
+[![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/Docker-Deployment-2496ED?logo=docker)](https://www.docker.com/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions)](https://github.com/features/actions)
 
 </div>
 
 ---
 
-## 📌 Table of Contents
+## 📌 Project Overview
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Application Screens](#-application-screens)
-- [System Architecture](#-system-architecture)
-- [Technology Stack](#-technology-stack)
-- [Getting Started](#-getting-started)
-- [Backend API](#-backend-api)
-- [Automated Testing](#-automated-testing)
-- [CI/CD Pipeline](#-cicd-pipeline)
-- [Monitoring & Observability](#-monitoring--observability)
-- [Logging Management](#-logging-management)
-- [Project Structure](#-project-structure)
-- [Configuration & Security](#-configuration--security)
-- [Future Improvements](#-future-improvements)
-- [Author](#-author)
+FitFlow is an offline-first workout planner and interval timer developed with Flutter.
 
----
+The application allows users to create workout routines, configure exercise and rest durations, manage workout rounds, and track their workout history.
 
-## 🌟 Overview
+As part of the Software Deployment and Maintenance assignment, a separate FastAPI backend was developed to demonstrate software packaging, automated testing, containerized deployment, monitoring, and centralized logging.
 
-**FitFlow** is a Flutter-based workout planner and interval timer designed to make home workouts easier to organize and track.
+The mobile application operates independently using local SQLite storage. The backend is a separate component developed for the deployment assignment.
 
-Users can create personalized workout routines, assign individual exercise and rest durations, configure workout rounds, and follow their sessions through an interactive interval timer.
+## ✨ Features
 
-The mobile application follows an **offline-first approach**, storing workout definitions and completed workout history locally using SQLite. No internet connection or backend service is required for normal mobile application usage.
+### Mobile Application
 
-In addition to the mobile application, a separate FastAPI backend was developed as part of the Software Deployment and Maintenance project. This backend demonstrates how a software application can be tested, packaged, deployed, monitored, and maintained using modern development tools.
+- Create and manage workout routines.
+- Configure exercise and rest durations.
+- Set the number of exercises and workout rounds.
+- Start, pause, skip, and navigate between intervals.
+- Track completed workouts.
+- View workout history and total training time.
+- Store workout data locally using SQLite.
+- Use the application offline.
+- Dark navy user interface.
 
-The deployment environment includes Docker, Docker Compose, GitHub Actions, Prometheus, Grafana, Grafana Loki, and Grafana Alloy.
+### Backend & Deployment
 
-### 🎯 Project Goals
-
-- Build a practical and user-friendly workout planning application.
-- Provide customizable exercise and rest intervals.
-- Support offline workout management.
-- Develop a RESTful backend service.
-- Automate testing and container image building.
-- Monitor API performance and request activity.
-- Collect and analyze application logs.
-- Demonstrate a reproducible deployment workflow.
-
----
-
-## 🚀 Features
-
-### 📱 Mobile Application
-
-| Feature                | Description                                         |
-| ---------------------- | --------------------------------------------------- |
-| Workout Management     | Create and save personalized workout routines.      |
-| Exercise Configuration | Add multiple exercises with individual durations.   |
-| Custom Intervals       | Configure work and rest durations independently.    |
-| Flexible Rounds        | Set between 1 and 30 rounds per workout.            |
-| Interval Timer         | Run workouts with a circular countdown interface.   |
-| Timer Controls         | Start, pause, skip, and navigate between exercises. |
-| Workout History        | Review completed workout sessions.                  |
-| Training Statistics    | Track total workout time.                           |
-| Offline Support        | Access workout data without an internet connection. |
-| Local Storage          | Persist workout data using SQLite.                  |
-
-### ⚙️ Backend & Deployment
-
-- RESTful API developed with FastAPI.
-- SQLite database with configurable storage path.
-- Automated API tests using Pytest.
-- Docker-based backend containerization.
+- REST API developed with FastAPI.
+- SQLite database for backend data storage.
+- Docker-based containerization.
 - Multi-service deployment using Docker Compose.
+- Automated testing with Pytest.
 - Continuous Integration with GitHub Actions.
 - Application metrics with Prometheus.
-- Custom monitoring dashboards with Grafana.
+- Monitoring dashboards with Grafana.
 - Centralized logging using Grafana Loki.
 - Docker log collection with Grafana Alloy.
 
@@ -118,9 +63,9 @@ The mobile application uses a dark navy visual theme with a clean and minimal in
 
 <div align="center">
 
-|   Home Screen    |  Workout Timer   | Workout History  |
-| :--------------: | :--------------: | :--------------: |
-| _Add screenshot_ | _Add screenshot_ | _Add screenshot_ |
+|  Home Screen   | Workout Timer  | Workout History |
+| :------------: | :------------: | :-------------: |
+| Add screenshot | Add screenshot | Add screenshot  |
 
 </div>
 
@@ -170,3 +115,280 @@ flowchart TB
         N --> O
     end
 ```
+
+### Logging Pipeline
+
+FitFlow uses Grafana Alloy and Loki to collect and explore backend logs.
+
+```text
+FastAPI JSON Logs
+       |
+       v
+Docker Container Logs
+       |
+       v
+Grafana Alloy
+       |
+       v
+Grafana Loki
+       |
+       v
+Grafana Explore
+```
+
+The backend generates structured JSON logs for workout and history operations. Grafana Alloy collects logs from the API container and forwards them to Loki.
+
+Logs can be explored in Grafana using:
+
+```logql
+{service="fitflow-api"}
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Component            | Technology      |
+| -------------------- | --------------- |
+| Mobile Application   | Flutter, Dart   |
+| Local Storage        | SQLite          |
+| Backend API          | Python, FastAPI |
+| Backend Database     | SQLite          |
+| Containerization     | Docker          |
+| Service Management   | Docker Compose  |
+| Automated Testing    | Pytest          |
+| CI Pipeline          | GitHub Actions  |
+| Metrics Collection   | Prometheus      |
+| Monitoring Dashboard | Grafana         |
+| Log Collection       | Grafana Alloy   |
+| Log Storage          | Grafana Loki    |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Docker and Docker Compose
+- Python 3.12 (for local backend development)
+- Flutter SDK (for mobile application development)
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/esranurdemirel/FitFlow.git
+cd FitFlow
+```
+
+### Configure Environment Variables
+
+Create a local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Update the values if necessary.
+
+### Start the Deployment
+
+Build and start all services:
+
+```bash
+docker compose up -d --build
+```
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+---
+
+## 🔌 Backend API
+
+The FastAPI backend provides the following endpoints:
+
+| Method | Endpoint    | Description                |
+| ------ | ----------- | -------------------------- |
+| GET    | `/health`   | Checks API health          |
+| GET    | `/workouts` | Lists workouts             |
+| POST   | `/workouts` | Creates a workout          |
+| POST   | `/history`  | Saves workout history      |
+| GET    | `/metrics`  | Exposes Prometheus metrics |
+
+The interactive API documentation is available at:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## 🐳 Docker Deployment
+
+The application infrastructure is managed with Docker Compose.
+
+The deployment includes five services:
+
+- **API:** Runs the FastAPI backend.
+- **Prometheus:** Collects application metrics.
+- **Grafana:** Displays monitoring dashboards.
+- **Loki:** Stores application logs.
+- **Alloy:** Collects Docker container logs and forwards them to Loki.
+
+### Start Services
+
+```bash
+docker compose up -d --build
+```
+
+### Check Services
+
+```bash
+docker compose ps
+```
+
+### View Logs
+
+```bash
+docker compose logs -f api
+```
+
+### Stop Services
+
+```bash
+docker compose down
+```
+
+### Stop Services and Remove Named Volumes
+
+```bash
+docker compose down -v
+```
+
+The backend database is stored in `./backend/data`, so it remains outside the container lifecycle.
+
+---
+
+## 🧪 Automated Testing
+
+Backend tests are implemented using Pytest.
+
+To run the tests locally:
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python -m pytest
+```
+
+The test suite contains five tests covering API health, workout operations, and history operations.
+
+---
+
+## ⚙️ GitHub Actions
+
+GitHub Actions provides an automated Continuous Integration (CI) pipeline.
+
+The workflow performs the following steps:
+
+1. Checks out the repository.
+2. Sets up Python 3.12.
+3. Installs backend dependencies.
+4. Runs automated tests.
+5. Builds the Docker image.
+
+The workflow runs automatically when changes are pushed to the repository.
+
+---
+
+## 📊 Monitoring
+
+Prometheus collects backend metrics, while Grafana provides dashboards for monitoring API activity.
+
+The Grafana dashboard includes four panels:
+
+- **Total Workout Requests**
+- **Failed HTTP Requests**
+- **HTTP Requests by Status**
+- **Average Response Time**
+
+### Monitoring Services
+
+| Service    | URL                   |
+| ---------- | --------------------- |
+| FastAPI    | http://localhost:8000 |
+| Prometheus | http://localhost:9090 |
+| Grafana    | http://localhost:3000 |
+
+---
+
+## 📝 Log Monitoring
+
+Grafana Loki stores backend logs collected by Grafana Alloy.
+
+The logs include successful operations and validation warnings. They can be inspected through Grafana Explore using the following query:
+
+```logql
+{service="fitflow-api"}
+```
+
+This provides a centralized view of the backend container logs.
+
+---
+
+## 📁 Project Structure
+
+```text
+FitFlow/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── backend/
+│   ├── data/
+│   ├── tests/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── lib/
+│   └── main.dart
+├── monitoring/
+│   ├── prometheus.yml
+│   └── config.alloy
+├── docker-compose.yml
+├── .dockerignore
+├── .env.example
+└── README.md
+```
+
+---
+
+## 🔒 Security
+
+- Environment-specific configuration is kept outside the source code.
+- `.env` files are excluded from Git using `.gitignore`.
+- `.dockerignore` prevents unnecessary files from being included in the Docker build context.
+- The backend database is stored using a persistent host directory.
+
+---
+
+## 🔮 Future Improvements
+
+- Add user authentication and authorization.
+- Introduce additional API integration tests.
+- Add automated dashboard provisioning.
+- Implement automated deployment to a cloud environment.
+- Expand monitoring with additional performance metrics.
+
+---
+
+## 👩‍💻 Author
+
+**Esranur Demirel**
+
+GitHub: [@esranurdemirel](https://github.com/esranurdemirel)
